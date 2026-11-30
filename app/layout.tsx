@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 const displayFont = Space_Grotesk({
-  variable: "--font-display",
+  variable: "--font-space",
   subsets: ["latin"],
 });
 
