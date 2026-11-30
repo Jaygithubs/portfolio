@@ -63,6 +63,26 @@ const projects = [
     href: "https://resturant-website-lake-psi.vercel.app/",
     image: "/experiences/exp-8.png",
   },
+  {
+    title: "Vote4Employment",
+    href: "https://vote4employment.com/",
+    image: "/experiences/exp-9.png",
+  },
+  {
+    title: "The Humanomics",
+    href: "https://thehumanomics.com/",
+    image: "/experiences/exp-10.png",
+  },
+  {
+    title: "Zheroes",
+    href: "https://zheroes.org/",
+    image: "/experiences/exp-11.png",
+  },
+  {
+    title: "Beggars Corporation Fest",
+    href: "https://fest.beggarscorporation.com/",
+    image: "/experiences/exp-12.png",
+  },
 ];
 
 export default function Mywork() {
