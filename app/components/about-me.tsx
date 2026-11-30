@@ -2,6 +2,8 @@
 
 import { motion, type Variants } from "framer-motion";
 
+const ease = [0.22, 1, 0.36, 1] as const;
+
 const container: Variants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.12 } },
@@ -13,7 +15,7 @@ const fadeUp: Variants = {
     opacity: 1,
     y: 0,
     filter: "blur(0px)",
-    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.7, ease },
   },
 };
 
@@ -37,10 +39,7 @@ const skills = [
 
 export default function AboutMe() {
   return (
-    <section
-      id="aboutme"
-      className="scroll-mt-24 px-5 py-28 md:px-10"
-    >
+    <section id="aboutme" className="scroll-mt-24 px-5 py-28 md:px-10">
       <motion.div
         variants={container}
         initial="hidden"
@@ -56,8 +55,8 @@ export default function AboutMe() {
           About<span className="italic text-gradient"> Me</span>
         </motion.h2>
 
+        {/* Bio + education */}
         <div className="mt-12 grid gap-10 md:grid-cols-5 md:gap-14">
-          {/* Left: bio and skills */}
           <div className="space-y-6 md:col-span-3">
             <motion.p
               variants={fadeUp}
@@ -90,47 +89,45 @@ export default function AboutMe() {
             </motion.ul>
           </div>
 
-          {/* Right: stats and education */}
-          <div className="space-y-5 md:col-span-2">
-            <div className="grid grid-cols-3 gap-3 md:grid-cols-1 md:gap-4 lg:grid-cols-3">
-              {stats.map((stat) => (
-                <motion.div
-                  key={stat.label}
-                  variants={fadeUp}
-                  className="rounded-2xl border border-border bg-surface p-4 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 md:flex md:items-center md:justify-between md:p-5"
-                >
-                  <div className="font-display text-3xl font-bold text-gradient md:text-4xl">
-                    {stat.value}
-                  </div>
-                  <div className="mt-1 text-xs text-muted md:mt-0 md:max-w-[12rem] md:text-right md:text-sm">
-                    {stat.label}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+          <motion.div
+            variants={fadeUp}
+            className="relative h-fit overflow-hidden rounded-2xl border border-border bg-surface p-6 md:col-span-2"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-accent-2/20 blur-3xl"
+            />
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-2">
+              Education
+            </p>
+            <h3 className="mt-3 text-lg font-semibold text-fg">
+              Bachelor of Computer Application (BCA)
+            </h3>
+            <p className="mt-1 text-sm text-muted">
+              Mahatma Gandhi Kashi Vidyapith University
+            </p>
+            <p className="mt-4 inline-block rounded-full bg-surface-2 px-3 py-1 text-xs text-muted">
+              Sep 2023 – Oct 2025 (Expected)
+            </p>
+          </motion.div>
+        </div>
 
+        {/* Stats row: full width, number above label */}
+        <div className="mt-10 grid grid-cols-3 gap-3 md:gap-4">
+          {stats.map((stat) => (
             <motion.div
+              key={stat.label}
               variants={fadeUp}
-              className="relative overflow-hidden rounded-2xl border border-border bg-surface p-6"
+              className="flex min-w-0 flex-col rounded-2xl border border-border bg-surface p-4 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 md:p-6"
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-accent-2/20 blur-3xl"
-              />
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-2">
-                Education
-              </p>
-              <h3 className="mt-3 text-lg font-semibold text-fg">
-                Bachelor of Computer Application (BCA)
-              </h3>
-              <p className="mt-1 text-sm text-muted">
-                Mahatma Gandhi Kashi Vidyapith University
-              </p>
-              <p className="mt-4 inline-block rounded-full bg-surface-2 px-3 py-1 text-xs text-muted">
-                Sep 2023 – Oct 2025 (Expected)
-              </p>
+              <div className="font-display text-3xl font-bold text-gradient md:text-5xl">
+                {stat.value}
+              </div>
+              <div className="mt-2 text-xs leading-snug text-muted md:text-sm">
+                {stat.label}
+              </div>
             </motion.div>
-          </div>
+          ))}
         </div>
       </motion.div>
     </section>
