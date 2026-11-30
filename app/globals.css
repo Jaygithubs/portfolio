@@ -66,6 +66,11 @@ body {
   animation: float-glow 12s ease-in-out infinite;
 }
 
+@keyframes scrollCue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(300%); }
+}
+
 /* Respect users who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
   html {
