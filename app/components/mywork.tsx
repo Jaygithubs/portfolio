@@ -24,54 +24,9 @@ const card: Variants = {
 // Titles are based on each site's URL. Rename them to the real project names if needed.
 const projects = [
   {
-    title: "Beggars Corporation",
-    href: "https://beggarscorporation.com/",
-    image: "/experiences/exp-1.png",
-  },
-  {
-    title: "CRM for Hospitals",
-    href: "https://crm-for-hospitals.vercel.app/",
-    image: "/experiences/exp-6.png",
-  },
-  {
-    title: "Begging Free Dehradun",
-    href: "https://beggingfreedehradun.in/",
-    image: "/experiences/exp-2.png",
-  },
-  {
-    title: "Youth4Employment",
-    href: "https://youth4employment.com/",
-    image: "/experiences/exp-3.png",
-  },
-  {
-    title: "Suryakantham",
-    href: "https://suryakantham.io/",
-    image: "/experiences/exp-4.png",
-  },
-  {
-    title: "Dentist Website",
-    href: "https://dentist-xi-five.vercel.app/",
-    image: "/experiences/exp-5.png",
-  },
-  {
-    title: "GullyBits",
-    href: "https://gullybits.vercel.app/",
-    image: "/experiences/exp-7.png",
-  },
-  {
-    title: "Restaurant Website",
-    href: "https://resturant-website-lake-psi.vercel.app/",
-    image: "/experiences/exp-8.png",
-  },
-  {
-    title: "Vote4Employment",
-    href: "https://vote4employment.com/",
-    image: "/experiences/exp-9.png",
-  },
-  {
-    title: "The Humanomics",
-    href: "https://thehumanomics.com/",
-    image: "/experiences/exp-10.png",
+    title: "Beggars Corporation Fest",
+    href: "https://fest.beggarscorporation.com/",
+    image: "/experiences/exp-12.png",
   },
   {
     title: "Zheroes",
@@ -79,9 +34,54 @@ const projects = [
     image: "/experiences/exp-11.png",
   },
   {
-    title: "Beggars Corporation Fest",
-    href: "https://fest.beggarscorporation.com/",
-    image: "/experiences/exp-12.png",
+    title: "The Humanomics",
+    href: "https://thehumanomics.com/",
+    image: "/experiences/exp-10.png",
+  },
+  {
+    title: "Vote4Employment",
+    href: "https://vote4employment.com/",
+    image: "/experiences/exp-9.png",
+  },
+  {
+    title: "Restaurant Website",
+    href: "https://resturant-website-lake-psi.vercel.app/",
+    image: "/experiences/exp-8.png",
+  },
+  {
+    title: "GullyBits",
+    href: "https://gullybits.vercel.app/",
+    image: "/experiences/exp-7.png",
+  },
+  {
+    title: "CRM for Hospitals",
+    href: "https://crm-for-hospitals.vercel.app/",
+    image: "/experiences/exp-6.png",
+  },
+  {
+    title: "Dentist Website",
+    href: "https://dentist-xi-five.vercel.app/",
+    image: "/experiences/exp-5.png",
+  },
+  {
+    title: "Suryakantham",
+    href: "https://suryakantham.io/",
+    image: "/experiences/exp-4.png",
+  },
+  {
+    title: "Youth4Employment",
+    href: "https://youth4employment.com/",
+    image: "/experiences/exp-3.png",
+  },
+  {
+    title: "Begging Free Dehradun",
+    href: "https://beggingfreedehradun.in/",
+    image: "/experiences/exp-2.png",
+  },
+  {
+    title: "Beggars Corporation",
+    href: "https://beggarscorporation.com/",
+    image: "/experiences/exp-1.png",
   },
 ];
 
