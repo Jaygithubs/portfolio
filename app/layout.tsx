@@ -18,48 +18,116 @@ const displayFont = Space_Grotesk({
 });
 
 const siteUrl = "https://portfolio-five-roan-67.vercel.app";
+const siteName = "Jay Sharma";
+const siteTitle = "Jay Sharma | Freelance Full Stack Web Developer";
+const siteDescription =
+  "Freelance full stack web developer in Varanasi, India, building fast, SEO-friendly websites and web apps with Next.js, React, Node.js and WordPress.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Jay Sharma | Full Stack Web Developer",
+    default: siteTitle,
     template: "%s | Jay Sharma",
   },
-  description:
-    "Full Stack Web Developer building fast, SEO-friendly websites and web apps with React, Next.js, Node.js, WordPress and eCommerce integrations.",
+  description: siteDescription,
+  applicationName: siteName,
   keywords: [
     "Jay Sharma",
-    "Full Stack Developer",
+    "Freelance Full Stack Developer",
     "Next.js Developer",
     "React Developer",
     "WordPress Developer",
     "eCommerce Developer",
+    "Web Developer in Varanasi",
   ],
-  authors: [{ name: "Jay Sharma" }],
-  creator: "Jay Sharma",
+  authors: [{ name: siteName, url: siteUrl }],
+  creator: siteName,
+  publisher: siteName,
+  // "./" gives every page its own canonical URL
+  alternates: {
+    canonical: "./",
+  },
   openGraph: {
     type: "website",
-    url: siteUrl,
-    title: "Jay Sharma | Full Stack Web Developer",
+    locale: "en_US",
+    url: "./",
+    siteName,
+    title: siteTitle,
     description:
       "Premium websites crafted for bold brands. Managed 4 business websites as the sole developer.",
-    siteName: "Jay Sharma",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jay Sharma | Full Stack Web Developer",
+    title: siteTitle,
     description: "Premium websites crafted for bold brands.",
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
 export const viewport: Viewport = {
   themeColor: "#07070a",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: siteName,
+      description: siteDescription,
+      inLanguage: "en",
+      publisher: { "@id": `${siteUrl}/#person` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: siteName,
+      url: siteUrl,
+      jobTitle: "Full Stack Web Developer",
+      description: siteDescription,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Varanasi",
+        addressRegion: "Uttar Pradesh",
+        addressCountry: "IN",
+      },
+      worksFor: {
+        "@type": "Organization",
+        name: "Beggars Corporation",
+      },
+      knowsAbout: [
+        "Next.js",
+        "React",
+        "Node.js",
+        "WordPress",
+        "eCommerce development",
+        "Laravel",
+        "PHP",
+        "PostgreSQL",
+        "MongoDB",
+        "AWS",
+        "Docker",
+        "n8n automation",
+      ],
+      // Add your profile links like this:
+      // sameAs: ["https://github.com/your-username", "https://linkedin.com/in/your-username"],
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -72,6 +140,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${displayFont.variable} antialiased overflow-x-hidden`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         {children}
       </body>
     </html>
