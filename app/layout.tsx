@@ -26,7 +26,7 @@ const siteTitle = "Jay Sharma | Freelance Full Stack Web Developer";
 const siteDescription =
   "Freelance Full Stack Web Developer in Varanasi, India, building modern, fast and SEO-friendly websites, web applications and automation tools using Next.js, React, Node.js and WordPress.";
 
-const socialImage = "/social-preview.png";
+const socialImage = `${siteUrl}/social-preview.png`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -66,11 +66,11 @@ export const metadata: Metadata = {
     canonical: "./",
   },
 
-  // Open Graph Metadata (WhatsApp, Facebook, LinkedIn)
+  // Open Graph Social Preview
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "./",
+    url: siteUrl,
     siteName,
     title: siteTitle,
     description: siteDescription,
@@ -121,6 +121,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+// Structured Data / JSON-LD
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
