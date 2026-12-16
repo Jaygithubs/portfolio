@@ -60,20 +60,37 @@ export const metadata: Metadata = {
     canonical: "./",
   },
 
+  // Open Graph Social Preview
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     url: "./",
     siteName,
     title: siteTitle,
     description:
       "Premium websites crafted for bold brands. Managed 4 business websites as the sole developer.",
+    images: [
+      {
+        url: "/social-preview.png",
+        width: 1648,
+        height: 928,
+        alt: "Jay Sharma - Freelance Full Stack Web Developer",
+      },
+    ],
   },
 
+  // Twitter / X Social Preview
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
-    description: "Premium websites crafted for bold brands.",
+    description:
+      "Premium websites crafted for bold brands.",
+    images: [
+      {
+        url: "/social-preview.png",
+        alt: "Jay Sharma - Freelance Full Stack Web Developer",
+      },
+    ],
   },
 
   robots: {
