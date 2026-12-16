@@ -1,4 +1,6 @@
+
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
@@ -20,17 +22,22 @@ const displayFont = Space_Grotesk({
 const siteUrl = "https://portfolio-five-roan-67.vercel.app";
 const siteName = "Jay Sharma";
 const siteTitle = "Jay Sharma | Freelance Full Stack Web Developer";
+
 const siteDescription =
   "Freelance full stack web developer in Varanasi, India, building fast, SEO-friendly websites and web apps with Next.js, React, Node.js and WordPress.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+
   title: {
     default: siteTitle,
     template: "%s | Jay Sharma",
   },
+
   description: siteDescription,
+
   applicationName: siteName,
+
   keywords: [
     "Jay Sharma",
     "Freelance Full Stack Developer",
@@ -40,13 +47,19 @@ export const metadata: Metadata = {
     "eCommerce Developer",
     "Web Developer in Varanasi",
   ],
+
   authors: [{ name: siteName, url: siteUrl }],
   creator: siteName,
   publisher: siteName,
-  // "./" gives every page its own canonical URL
+
+  verification: {
+    google: "UTmbmybZd034W7nC5jUn_qoj3ditCqYMqKd_mn5Nf18",
+  },
+
   alternates: {
     canonical: "./",
   },
+
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -56,11 +69,13 @@ export const metadata: Metadata = {
     description:
       "Premium websites crafted for bold brands. Managed 4 business websites as the sole developer.",
   },
+
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
     description: "Premium websites crafted for bold brands.",
   },
+
   robots: {
     index: true,
     follow: true,
@@ -124,8 +139,6 @@ const jsonLd = {
         "Docker",
         "n8n automation",
       ],
-      // Add your profile links like this:
-      // sameAs: ["https://github.com/your-username", "https://linkedin.com/in/your-username"],
     },
   ],
 };
@@ -140,12 +153,35 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${displayFont.variable} antialiased overflow-x-hidden`}
       >
+        {/* Google Tag Manager */}
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-NXS9X7HX"
+          strategy="afterInteractive"
+        />
+
+        {/* Google Analytics / gtag initialization */}
+        <Script
+          id="google-analytics-init"
+          strategy="afterInteractive"
+        >
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
+
+        {/* Google Search Console Verification */}
+        {/* Already handled through metadata.verification.google */}
+
+        {/* Structured Data / JSON-LD */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
+
         {children}
       </body>
     </html>
