@@ -24,7 +24,9 @@ const siteName = "Jay Sharma";
 const siteTitle = "Jay Sharma | Freelance Full Stack Web Developer";
 
 const siteDescription =
-  "Freelance full stack web developer in Varanasi, India, building fast, SEO-friendly websites and web apps with Next.js, React, Node.js and WordPress.";
+  "Freelance Full Stack Web Developer in Varanasi, India, building modern, fast and SEO-friendly websites, web applications and automation tools using Next.js, React, Node.js and WordPress.";
+
+const socialImage = "/social-preview.png";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -43,9 +45,13 @@ export const metadata: Metadata = {
     "Freelance Full Stack Developer",
     "Next.js Developer",
     "React Developer",
+    "Node.js Developer",
     "WordPress Developer",
     "eCommerce Developer",
     "Web Developer in Varanasi",
+    "Website Developer India",
+    "Web Application Development",
+    "Automation Developer",
   ],
 
   authors: [{ name: siteName, url: siteUrl }],
@@ -60,21 +66,22 @@ export const metadata: Metadata = {
     canonical: "./",
   },
 
-  // Open Graph Social Preview
+  // Open Graph Metadata (WhatsApp, Facebook, LinkedIn)
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: "./",
     siteName,
     title: siteTitle,
-    description:
-      "Premium websites crafted for bold brands. Managed 4 business websites as the sole developer.",
+    description: siteDescription,
+
     images: [
       {
-        url: "/social-preview.png",
+        url: socialImage,
         width: 1648,
         height: 928,
         alt: "Jay Sharma - Freelance Full Stack Web Developer",
+        type: "image/png",
       },
     ],
   },
@@ -83,11 +90,11 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
-    description:
-      "Premium websites crafted for bold brands.",
+    description: siteDescription,
+
     images: [
       {
-        url: "/social-preview.png",
+        url: socialImage,
         alt: "Jay Sharma - Freelance Full Stack Web Developer",
       },
     ],
@@ -96,6 +103,7 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+
     googleBot: {
       index: true,
       follow: true,
@@ -123,7 +131,9 @@ const jsonLd = {
       name: siteName,
       description: siteDescription,
       inLanguage: "en",
-      publisher: { "@id": `${siteUrl}/#person` },
+      publisher: {
+        "@id": `${siteUrl}/#person`,
+      },
     },
     {
       "@type": "Person",
@@ -132,29 +142,32 @@ const jsonLd = {
       url: siteUrl,
       jobTitle: "Full Stack Web Developer",
       description: siteDescription,
+
       address: {
         "@type": "PostalAddress",
         addressLocality: "Varanasi",
         addressRegion: "Uttar Pradesh",
         addressCountry: "IN",
       },
+
       worksFor: {
         "@type": "Organization",
         name: "Beggars Corporation",
       },
+
       knowsAbout: [
         "Next.js",
         "React",
         "Node.js",
         "WordPress",
-        "eCommerce development",
+        "eCommerce Development",
         "Laravel",
         "PHP",
         "PostgreSQL",
         "MongoDB",
         "AWS",
         "Docker",
-        "n8n automation",
+        "n8n Automation",
       ],
     },
   ],
@@ -189,7 +202,7 @@ export default function RootLayout({
         </Script>
 
         {/* Google Search Console Verification */}
-        {/* Already handled through metadata.verification.google */}
+        {/* Handled through metadata.verification.google */}
 
         {/* Structured Data / JSON-LD */}
         <script
